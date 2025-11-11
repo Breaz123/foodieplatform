@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #fffef2;
+  color: #465f66;
+  font-family: var(--font-body, 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont,
+      'Segoe UI', sans-serif);
+}
+
+.font-display {
+  font-family: var(--font-display, 'Poppins', sans-serif);
+}
+

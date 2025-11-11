@@ -1,0 +1,21 @@
+## Projectafspraken Influencer Platform
+
+- **Stack**: Next.js (App Router) met TypeScript, Tailwind CSS, Radix UI + shadcn/ui (later polish), Supabase (auth + data), Vercel hosting.
+- **Database**: Supabase met RLS. Gebruik `supabase-js` server actions voor mutaties. Houd schema in `supabase/migrations`.
+- **Authenticatie**: Supabase email login; beveilig alle routes met server-side session checks. Gebruik middleware voor protected routes.
+- **Data Model**:
+  - `ingredients`: naam, voedingswaarden per 100g (kcal, eiwit, vet, koolhydraten, vezels, suikers, zout).
+  - `recipes`: meta (titel, beschrijving, cover), relatie naar maker.
+  - `recipe_ingredients`: koppel ingredient + hoeveelheid gram; bereken voedingswaarde dynamisch.
+- **Functionaliteit**:
+  - Influencer kan ingrediënten CRUD + waarden beheren.
+  - Recepten CRUD met ingredient pickers + live nutrionele berekening.
+  - Klant kan recepten bekijken en PDF export met watermerk genereren (server-side, bijv. `@react-pdf/renderer` of Vercel Edge function).
+- **UI/UX**: Start met basic Tailwind componenten; later Radix/shadcn refinement. Houd thema consistent, gebruik design tokens.
+- **PDF Export**: Server-side renderen zodat watermerk niet manipulatiegevoelig is. Cache exports per recept-versie.
+- **Testing**: Gebruik `vitest` + `@testing-library/react` voor componenten, `msw` voor Supabase mocks. E2E met Playwright.
+- **Quality**: ESLint + Prettier + Tailwind lint. Strict TypeScript (`"strict": true`).
+- **Deployment**: Configureer Vercel env vars voor Supabase URL/Key. Gebruik Vercel preview branches.
+- **Security**: Sanitiseer user input, check ownership per mutatie, watermerk verplicht op alle PDF's.
+
+
